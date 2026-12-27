@@ -54,19 +54,6 @@ enum class DeviceType(
         }
 }
 
-    val displayNameResource: Int
-        get() = when (this) {
-            COMPUTER -> R.string.ui_computer
-            PHONE -> R.string.ui_phone
-            TV -> R.string.ui_smart_tv
-            AUDIO -> R.string.ui_audio_device
-            MOUSE -> R.string.ui_input_accessory
-            GAMEPAD -> R.string.ui_game_controller
-            WATCH -> R.string.ui_smartwatch
-            DEFAULT -> R.string.ui_bluetooth_device
-        }
-
-}
 
 /**
  * Keyword and Bluetooth major class categorization helper
