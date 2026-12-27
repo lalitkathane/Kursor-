@@ -1,4 +1,4 @@
-package dev.arnv.bluke.ui.theme
+﻿package dev.arnv.bluke.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
@@ -6,16 +6,24 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
+private fun style(w: FontWeight, s: Int, lh: Int, ls: Double = 0.0) = TextStyle(
+    fontFamily = FontFamily.Default,
+    fontWeight = w,
+    fontSize = s.sp,
+    lineHeight = lh.sp,
+    letterSpacing = ls.sp
+)
+
 val Typography = Typography(
-    headlineLarge = TextStyle(FontFamily.Default, FontWeight.Bold, 30.sp, 36.sp, 0.sp),
-    headlineMedium = TextStyle(FontFamily.Default, FontWeight.Bold, 24.sp, 30.sp, 0.sp),
-    headlineSmall = TextStyle(FontFamily.Default, FontWeight.SemiBold, 20.sp, 26.sp, 0.sp),
-    titleLarge = TextStyle(FontFamily.Default, FontWeight.SemiBold, 20.sp, 26.sp, 0.sp),
-    titleMedium = TextStyle(FontFamily.Default, FontWeight.Medium, 16.sp, 22.sp, 0.1.sp),
-    bodyLarge = TextStyle(FontFamily.Default, FontWeight.Normal, 15.sp, 22.sp, 0.15.sp),
-    bodyMedium = TextStyle(FontFamily.Default, FontWeight.Normal, 14.sp, 20.sp, 0.15.sp),
-    bodySmall = TextStyle(FontFamily.Default, FontWeight.Normal, 12.sp, 16.sp, 0.4.sp),
-    labelLarge = TextStyle(FontFamily.Default, FontWeight.Medium, 14.sp, 20.sp, 0.1.sp),
-    labelMedium = TextStyle(FontFamily.Default, FontWeight.Medium, 12.sp, 16.sp, 0.6.sp),
-    labelSmall = TextStyle(FontFamily.Default, FontWeight.Medium, 11.sp, 16.sp, 0.5.sp)
+    headlineLarge  = style(FontWeight.Bold,     30, 36),
+    headlineMedium = style(FontWeight.Bold,     24, 30),
+    headlineSmall  = style(FontWeight.SemiBold, 20, 26),
+    titleLarge     = style(FontWeight.SemiBold, 20, 26),
+    titleMedium    = style(FontWeight.Medium,   16, 22, 0.1),
+    bodyLarge      = style(FontWeight.Normal,   15, 22, 0.15),
+    bodyMedium     = style(FontWeight.Normal,   14, 20, 0.15),
+    bodySmall      = style(FontWeight.Normal,   12, 16, 0.4),
+    labelLarge     = style(FontWeight.Medium,   14, 20, 0.1),
+    labelMedium    = style(FontWeight.Medium,   12, 16, 0.6),
+    labelSmall     = style(FontWeight.Medium,   11, 16, 0.5)
 )
