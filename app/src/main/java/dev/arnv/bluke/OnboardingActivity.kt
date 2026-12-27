@@ -59,7 +59,7 @@ class OnboardingActivity : BlukeActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        
+
         setContent {
             MyApplicationTheme {
                 OnboardingScreen(
@@ -131,22 +131,22 @@ fun OnboardingScreen(
     checkPermissions: () -> Boolean,
     openSettings: () -> Unit
 ) {
-    val resourceContext = androidx.compose.ui.platform.LocalContext.current
+    val resourceContext = LocalContext.current
     val pagerState = rememberPagerState(pageCount = { 3 })
     val scope = rememberCoroutineScope()
-    
+
     var permissionsGranted by remember { mutableStateOf(checkPermissions()) }
     var permissionAttempts by remember { mutableIntStateOf(0) }
+
     // Check permissions periodically
     LaunchedEffect(pagerState.currentPage) {
         if (pagerState.currentPage == 1) {
-            while(true) {
+            while (true) {
                 permissionsGranted = checkPermissions()
                 delay(500L.milliseconds)
             }
         }
     }
-}
 
     Scaffold(
         modifier = Modifier.fillMaxSize().navigationBarsPadding().statusBarsPadding(),
@@ -160,38 +160,31 @@ fun OnboardingScreen(
                     modifier = Modifier.padding(16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    val cookieShape7Indicator = getCookieShape(7)
-                    val pebbleShapeIndicator = RoundedCornerShape(percent = 35)
-                    val archShapeIndicatorRound = RoundedCornerShape(
-                        topStart = 16.dp, topEnd = 16.dp, bottomStart = 4.dp, bottomEnd = 4.dp
-                    )
-                    
-                    
                     Row(
                         horizontalArrangement = Arrangement.Center,
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)
                     ) {
                         repeat(3) { iteration ->
-    val isSelected = pagerState.currentPage == iteration
-    val color = if (isSelected) MaterialTheme.colorScheme.primary
-                else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)
-    val width = if (isSelected) 24.dp else 8.dp
-    Box(
-        modifier = Modifier
-            .padding(4.dp)
-            .size(width = width, height = 8.dp)
-            .clip(CircleShape)
-            .background(color)
-            .clickable { scope.launch { pagerState.animateScrollToPage(iteration) } }
-    )
-}
+                            val isSelected = pagerState.currentPage == iteration
+                            val color = if (isSelected) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)
+                            val width = if (isSelected) 24.dp else 8.dp
+                            Box(
+                                modifier = Modifier
+                                    .padding(4.dp)
+                                    .size(width = width, height = 8.dp)
+                                    .clip(CircleShape)
+                                    .background(color)
+                                    .clickable { scope.launch { pagerState.animateScrollToPage(iteration) } }
+                            )
+                        }
                     }
 
-                   val buttonText = when (pagerState.currentPage) {
+                    val buttonText = when (pagerState.currentPage) {
                         0 -> resourceContext.getString(R.string.ui_let_s_start)
                         1 -> if (permissionsGranted) resourceContext.getString(R.string.ui_continue)
-                            else resourceContext.getString(R.string.ui_grant_permissions)
+                        else resourceContext.getString(R.string.ui_grant_permissions)
                         else -> resourceContext.getString(R.string.ui_let_s_go)
                     }
                     val isEnabled = true
@@ -208,7 +201,7 @@ fun OnboardingScreen(
                             }
                         },
                         enabled = isEnabled,
-                        shape = RoundedCornerShape(16.dp), 
+                        shape = RoundedCornerShape(16.dp),
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(56.dp)
@@ -241,7 +234,7 @@ fun OnboardingScreen(
 
 @Composable
 fun WelcomePage() {
-    val resourceContext = androidx.compose.ui.platform.LocalContext.current
+    val resourceContext = LocalContext.current
     val cookieShape = getCookieShape(7)
 
     Column(
@@ -282,9 +275,10 @@ fun WelcomePage() {
 
 @Composable
 fun PermissionsPage(isGranted: Boolean, attempts: Int, openSettings: () -> Unit) {
-    val resourceContext = androidx.compose.ui.platform.LocalContext.current
+    val resourceContext = LocalContext.current
     val context = LocalContext.current
-    val hasLocation = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED || ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+    val hasLocation = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
+        ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
     val hasBluetooth = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         ContextCompat.checkSelfPermission(context, Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED
     } else {
@@ -316,7 +310,6 @@ fun PermissionsPage(isGranted: Boolean, attempts: Int, openSettings: () -> Unit)
             verticalArrangement = Arrangement.spacedBy(2.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
-            // Bluetooth Permission item
             Surface(
                 color = MaterialTheme.colorScheme.surfaceVariant,
                 shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp, bottomStart = 4.dp, bottomEnd = 4.dp),
@@ -335,7 +328,6 @@ fun PermissionsPage(isGranted: Boolean, attempts: Int, openSettings: () -> Unit)
                 }
             }
 
-            // Location Permission item
             Surface(
                 color = MaterialTheme.colorScheme.surfaceVariant,
                 shape = RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp, bottomStart = 28.dp, bottomEnd = 28.dp),
@@ -381,7 +373,7 @@ fun PermissionsPage(isGranted: Boolean, attempts: Int, openSettings: () -> Unit)
                             Text(stringResource(R.string.ui_permissions_missing), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onErrorContainer)
                         }
                         Spacer(Modifier.height(8.dp))
-                        Text(stringResource(R.string.ui_if_you_denied_prompts_you_might_need_to_enable_them_in_settings), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onErrorContainer)
+                        Text(stringResource(R.string.ui_if_you_denied_prompts_you_might_need_to_enable_them_in_settings), style = MaterialTheme.colorScheme.onErrorContainer)
                         Spacer(Modifier.height(8.dp))
                         TextButton(onClick = openSettings) {
                             Text(stringResource(R.string.ui_open_settings), color = MaterialTheme.colorScheme.onErrorContainer)
@@ -395,7 +387,7 @@ fun PermissionsPage(isGranted: Boolean, attempts: Int, openSettings: () -> Unit)
 
 @Composable
 fun ConnectionGuidePage() {
-    val resourceContext = androidx.compose.ui.platform.LocalContext.current
+    val resourceContext = LocalContext.current
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -412,7 +404,7 @@ fun ConnectionGuidePage() {
         Spacer(Modifier.height(24.dp))
 
         StepSection(
-            icon = Icons.Default.Bluetooth, 
+            icon = Icons.Default.Bluetooth,
             title = resourceContext.getString(R.string.ui_new_device),
             steps = listOf(
                 resourceContext.getString(R.string.ui_scan_for_devices_from_this_app),
@@ -422,7 +414,7 @@ fun ConnectionGuidePage() {
         )
         Spacer(Modifier.height(24.dp))
         StepSection(
-            icon = Icons.Default.BluetoothConnected, 
+            icon = Icons.Default.BluetoothConnected,
             title = resourceContext.getString(R.string.ui_existing_device),
             steps = listOf(
                 resourceContext.getString(R.string.ui_locate_your_device_under_paired_devices),
@@ -433,5 +425,3 @@ fun ConnectionGuidePage() {
         Spacer(Modifier.height(80.dp))
     }
 }
-
-
