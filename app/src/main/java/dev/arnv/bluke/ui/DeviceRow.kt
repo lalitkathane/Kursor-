@@ -28,8 +28,8 @@ enum class DeviceType(
     val id: String,
     val displayName: String,
     val icon: androidx.compose.ui.graphics.vector.ImageVector,
-    val bgColor: Color,
-    val tintColor: Color,
+    val bgColor: Color,          // kept for compatibility, but not used in row
+    val tintColor: Color,        // kept for compatibility, but not used in row
     val isSupported: Boolean
 ) {
     COMPUTER("computer", "Computer", Icons.Default.Laptop, Color(0xFFE8DDFF), Color(0xFF65558F), true),
@@ -40,6 +40,8 @@ enum class DeviceType(
     GAMEPAD("gamepad", "Game Controller", Icons.Default.SportsEsports, Color(0xFFFFE9A6), Color(0xFF7D5200), false),
     WATCH("watch", "Smartwatch", Icons.Default.Watch, Color(0xFFF3EDF7), Color(0xFF65558F), false),
     DEFAULT("default", "Bluetooth Device", Icons.Default.Bluetooth, Color(0xFFE2F1FF), Color(0xFF0F5A9E), true);
+    // displayNameResource getter unchanged
+}
 
     val displayNameResource: Int
         get() = when (this) {
@@ -198,7 +200,7 @@ fun DeviceRow(
         onClick = onActionClick,
         enabled = isConnected || isSupported,
         shape = shape,
-        color = if (isConnected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+        color = if (isConnected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
@@ -211,27 +213,29 @@ fun DeviceRow(
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
                 // Beautiful dynamic icon container
                 Box(
-                    modifier = Modifier
-                        .size(40.dp)
-                        .clip(CircleShape)
-                        .background(if (isConnected) MaterialTheme.colorScheme.surface else deviceType.bgColor),
-                    contentAlignment = Alignment.Center
-                ) {
-                    if (isWorking) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(20.dp), 
-                            strokeWidth = 2.dp, 
-                            color = if (isConnected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.primary
-                        )
-                    } else {
-                        Icon(
-                            imageVector = deviceType.icon,
-                            contentDescription = resourceContext.getString(deviceType.displayNameResource),
-                            tint = if (isConnected) MaterialTheme.colorScheme.onPrimaryContainer else if (isError) MaterialTheme.colorScheme.error else deviceType.tintColor,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-                }
+    modifier = Modifier
+        .size(40.dp)
+        .clip(CircleShape)
+        .background(
+            if (isConnected) MaterialTheme.colorScheme.surface
+            else MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
+        ),
+    contentAlignment = Alignment.Center
+) {
+    if (isWorking) {
+        CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp,
+            color = if (isConnected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.primary)
+    } else {
+        Icon(
+            imageVector = deviceType.icon,
+            contentDescription = resourceContext.getString(deviceType.displayNameResource),
+            tint = if (isConnected) MaterialTheme.colorScheme.onPrimaryContainer
+                   else if (isError) MaterialTheme.colorScheme.error
+                   else MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(20.dp)
+        )
+    }
+}
                 
                 Spacer(modifier = Modifier.width(16.dp))
                 
@@ -346,3 +350,4 @@ fun DeviceRow(
         }
     }
 }
+

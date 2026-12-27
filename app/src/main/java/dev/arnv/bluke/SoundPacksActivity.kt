@@ -1,4 +1,4 @@
-package dev.arnv.bluke
+﻿package dev.arnv.bluke
 
 import androidx.compose.ui.res.stringResource
 import android.os.Bundle
@@ -338,7 +338,7 @@ private fun SoundProfileChoice(
         color = if (selected) {
             MaterialTheme.colorScheme.primaryContainer
         } else {
-            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+            MaterialTheme.colorScheme.surfaceVariant
         },
     ) {
         Row(
@@ -386,3 +386,4 @@ private fun SoundProfileChoice(
         }
     }
 }
+

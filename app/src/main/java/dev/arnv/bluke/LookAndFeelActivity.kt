@@ -1,4 +1,4 @@
-package dev.arnv.bluke
+﻿package dev.arnv.bluke
 
 import androidx.compose.ui.res.stringResource
 import android.content.Intent
@@ -89,7 +89,7 @@ class LookAndFeelActivity : BlukeActivity() {
                             Icons.Default.FormatPaint, 
                             contentDescription = null, 
                             modifier = Modifier.size(100.dp).align(Alignment.CenterHorizontally), 
-                            tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
+                            tint = MaterialTheme.colorScheme.primary
                         )
                         
                         if (!dynamicColor || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
@@ -131,7 +131,7 @@ class LookAndFeelActivity : BlukeActivity() {
                                                     if (isSelected) {
                                                         Surface(
                                                             shape = CircleShape,
-                                                            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.4f),
+                                                            color = MaterialTheme.colorScheme.surfaceVariant,
                                                             modifier = Modifier.size(32.dp)
                                                         ) {
                                                             Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.padding(6.dp), tint = MaterialTheme.colorScheme.onSurface)
@@ -164,17 +164,17 @@ class LookAndFeelActivity : BlukeActivity() {
                                 ) {
                                     repeat(pageCount) { iteration ->
                                         val isSelected = pagerState.currentPage == iteration
-                                        val color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f)
+                                        val color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f)
                                         val shape = if (isSelected) {
                                             paginationShapes.getOrElse(iteration) { cookieShape7 }
                                         } else {
                                             CircleShape
                                         }
-                                        val size = if (isSelected) 14.dp else 10.dp
+                                        val indicatorW = if (isSelected) 24.dp else 8.dp
                                         Box(
                                             modifier = Modifier
                                                 .padding(6.dp)
-                                                .size(size)
+                                                .size(width = indicatorW, height = 8.dp)
                                                 .clip(shape)
                                                 .background(color)
                                                 .clickable {
@@ -317,3 +317,6 @@ class LookAndFeelActivity : BlukeActivity() {
         themeModeState.intValue = sharedPrefs.getInt("theme_mode", 0)
     }
 }
+
+
+

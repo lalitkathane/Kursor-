@@ -71,7 +71,7 @@ class SettingsActivity : BlukeActivity() {
                             .fillMaxSize()
                             .padding(innerPadding)
                             .verticalScroll(rememberScrollState()),
-                        verticalArrangement = Arrangement.spacedBy(24.dp)
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
                         Spacer(Modifier.height(8.dp))
                         SettingsCardGroup(

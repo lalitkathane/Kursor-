@@ -114,7 +114,7 @@ internal fun RemoteHoldButton(
     )
     Column(
         modifier = modifier
-            .then(if (fillHeight) Modifier.fillMaxHeight() else Modifier.height(62.dp))
+            .then(if (fillHeight) Modifier.fillMaxHeight() else Modifier.height(56.dp))
             .clip(RoundedCornerShape(cornerRadius))
             .background(animatedContainerColor)
             .then(
@@ -241,18 +241,17 @@ internal fun ToolbarPill(
 ) {
     Row(
         modifier = Modifier
-            .height(28.dp)
-            .clip(RoundedCornerShape(8.dp))
-            .background(Color.White.copy(alpha = 0.15f))
+            .height(36.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(10.dp))
             .then(
-                if (onLongClick == null) {
-                    Modifier.clickable(onClick = onClick)
-                } else {
-                    Modifier.combinedClickable(onClick = onClick, onLongClick = onLongClick)
-                },
+                if (onLongClick == null) Modifier.clickable(onClick = onClick)
+                else Modifier.combinedClickable(onClick = onClick, onLongClick = onLongClick)
             )
-            .padding(horizontal = 9.dp),
+            .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         content = content,
     )
 }
+

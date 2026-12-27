@@ -6,31 +6,16 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
-// Set of Material typography styles to start with
-val Typography =
-  Typography(
-    bodyLarge =
-      TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = 0.5.sp,
-      )
-    /* Other default text styles to override
-    titleLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = 0.sp
-    ),
-    labelSmall = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp
-    )
-    */
-  )
+val Typography = Typography(
+    headlineLarge = TextStyle(FontFamily.Default, FontWeight.Bold, 30.sp, 36.sp, 0.sp),
+    headlineMedium = TextStyle(FontFamily.Default, FontWeight.Bold, 24.sp, 30.sp, 0.sp),
+    headlineSmall = TextStyle(FontFamily.Default, FontWeight.SemiBold, 20.sp, 26.sp, 0.sp),
+    titleLarge = TextStyle(FontFamily.Default, FontWeight.SemiBold, 20.sp, 26.sp, 0.sp),
+    titleMedium = TextStyle(FontFamily.Default, FontWeight.Medium, 16.sp, 22.sp, 0.1.sp),
+    bodyLarge = TextStyle(FontFamily.Default, FontWeight.Normal, 15.sp, 22.sp, 0.15.sp),
+    bodyMedium = TextStyle(FontFamily.Default, FontWeight.Normal, 14.sp, 20.sp, 0.15.sp),
+    bodySmall = TextStyle(FontFamily.Default, FontWeight.Normal, 12.sp, 16.sp, 0.4.sp),
+    labelLarge = TextStyle(FontFamily.Default, FontWeight.Medium, 14.sp, 20.sp, 0.1.sp),
+    labelMedium = TextStyle(FontFamily.Default, FontWeight.Medium, 12.sp, 16.sp, 0.6.sp),
+    labelSmall = TextStyle(FontFamily.Default, FontWeight.Medium, 11.sp, 16.sp, 0.5.sp)
+)

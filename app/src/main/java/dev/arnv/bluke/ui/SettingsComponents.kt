@@ -1,4 +1,4 @@
-package dev.arnv.bluke.ui
+﻿package dev.arnv.bluke.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -25,11 +25,11 @@ fun SettingsCardGroup(
     Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
         if (title != null) {
             Text(
-                text = title,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.padding(start = 16.dp, bottom = 8.dp, top = 24.dp)
-            )
+    text = title.uppercase(),
+    style = MaterialTheme.typography.labelMedium,
+    color = MaterialTheme.colorScheme.primary,
+    modifier = Modifier.padding(start = 16.dp, bottom = 8.dp, top = 24.dp)
+)
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             items.forEachIndexed { index, item ->
@@ -42,7 +42,7 @@ fun SettingsCardGroup(
                         bottomStart = bottomRadius,
                         bottomEnd = bottomRadius
                     ),
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                    color = MaterialTheme.colorScheme.surfaceVariant,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     val modifier = if (item.onClick != null) {
@@ -105,7 +105,7 @@ fun SettingsGroup(
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp),
             shape = RoundedCornerShape(28.dp),
-            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+            color = MaterialTheme.colorScheme.surfaceVariant
         ) {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
@@ -155,3 +155,4 @@ fun SettingsItem(
         }
     }
 }
+

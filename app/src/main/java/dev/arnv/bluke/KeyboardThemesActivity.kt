@@ -1,4 +1,4 @@
-package dev.arnv.bluke
+﻿package dev.arnv.bluke
 
 import androidx.compose.ui.res.stringResource
 import android.os.Bundle
@@ -687,7 +687,7 @@ private fun ThemeEditorSection(
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.extraLarge,
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+        color = MaterialTheme.colorScheme.surfaceVariant,
     ) {
         Column(
             modifier = Modifier.padding(horizontal = 18.dp, vertical = 16.dp),
@@ -705,3 +705,4 @@ private fun ThemeEditorSection(
         }
     }
 }
+

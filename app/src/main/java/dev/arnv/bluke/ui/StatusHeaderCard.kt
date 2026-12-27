@@ -32,7 +32,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import dev.arnv.bluke.bluetooth.BluetoothState
@@ -69,53 +68,80 @@ internal fun StatusHeaderCard(
     onRestartHid: () -> Unit
 ) {
     val resourceContext = androidx.compose.ui.platform.LocalContext.current
+
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant
+        )
     ) {
         Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
+
+            // Header row
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
-                    Box(
-                        modifier = Modifier.size(48.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surface),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(Icons.Default.Bluetooth, contentDescription = resourceContext.getString(R.string.ui_bluetooth), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    Spacer(modifier = Modifier.width(16.dp))
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = if (isScanning) resourceContext.getString(R.string.ui_scanning) else resourceContext.getString(R.string.ui_ready_to_scan),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = resourceContext.getString(R.string.ui_scan_nearby_devices),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        Icons.Default.Bluetooth,
+                        contentDescription = resourceContext.getString(R.string.ui_bluetooth),
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                }
+                Spacer(modifier = Modifier.width(16.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = if (isScanning) resourceContext.getString(R.string.ui_scanning)
+                               else resourceContext.getString(R.string.ui_ready_to_scan),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = resourceContext.getString(R.string.ui_scan_nearby_devices),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
             }
-            Spacer(modifier = Modifier.height(16.dp))
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // Status pill + Scan button
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Card(
-                    shape = RoundedCornerShape(12.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.5f))
+                    shape = RoundedCornerShape(10.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surface
+                    )
                 ) {
-                    Row(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        val statusColor = if (bluetoothState is BluetoothState.Connected) Color(0xFF4CAF50) else MaterialTheme.colorScheme.primary
-                        Box(modifier = Modifier.size(8.dp).clip(CircleShape).background(statusColor))
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        val statusColor = if (bluetoothState is BluetoothState.Connected)
+                            MaterialTheme.colorScheme.primary
+                        else
+                            MaterialTheme.colorScheme.onSurfaceVariant
+
+                        Box(
+                            modifier = Modifier
+                                .size(8.dp)
+                                .clip(CircleShape)
+                                .background(statusColor)
+                        )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = hidStatusLabel(bluetoothState, hidLifecycleState),
@@ -125,39 +151,64 @@ internal fun StatusHeaderCard(
                         )
                     }
                 }
+
                 Button(
                     onClick = onToggleScan,
-                    shape = RoundedCornerShape(20.dp),
+                    shape = RoundedCornerShape(10.dp),
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = if (isScanning) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.primaryContainer,
-                        contentColor = if (isScanning) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onPrimaryContainer
+                        containerColor = if (isScanning)
+                            MaterialTheme.colorScheme.errorContainer
+                        else
+                            MaterialTheme.colorScheme.primary,
+                        contentColor = if (isScanning)
+                            MaterialTheme.colorScheme.onErrorContainer
+                        else
+                            MaterialTheme.colorScheme.onPrimary
                     )
                 ) {
                     Icon(
                         imageVector = if (isScanning) Icons.Default.Close else Icons.Default.PlayArrow,
-                        contentDescription = if (isScanning) resourceContext.getString(R.string.ui_stop) else resourceContext.getString(R.string.ui_scan),
+                        contentDescription = if (isScanning)
+                            resourceContext.getString(R.string.ui_stop)
+                        else
+                            resourceContext.getString(R.string.ui_scan),
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(if (isScanning) resourceContext.getString(R.string.ui_stop) else resourceContext.getString(R.string.ui_scan), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelLarge)
+                    Text(
+                        text = if (isScanning) resourceContext.getString(R.string.ui_stop)
+                               else resourceContext.getString(R.string.ui_scan),
+                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.labelLarge
+                    )
                 }
             }
+
+            // Restart HID button
             if (shouldOfferHidRestart(hidLifecycleState)) {
                 Spacer(modifier = Modifier.height(12.dp))
                 Button(
                     onClick = onRestartHid,
                     modifier = Modifier.fillMaxWidth(),
-                    shape = CircleShape,
+                    shape = RoundedCornerShape(10.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.errorContainer,
                         contentColor = MaterialTheme.colorScheme.onErrorContainer
                     ),
                     contentPadding = PaddingValues(vertical = 12.dp, horizontal = 20.dp)
                 ) {
-                    Icon(Icons.Default.Refresh, contentDescription = resourceContext.getString(R.string.ui_restart_hid), modifier = Modifier.size(18.dp))
+                    Icon(
+                        Icons.Default.Refresh,
+                        contentDescription = resourceContext.getString(R.string.ui_restart_hid),
+                        modifier = Modifier.size(18.dp)
+                    )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(stringResource(R.string.ui_restart_hid_service), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelLarge)
+                    Text(
+                        stringResource(R.string.ui_restart_hid_service),
+                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.labelLarge
+                    )
                 }
             }
         }

@@ -1,4 +1,4 @@
-package dev.arnv.bluke
+﻿package dev.arnv.bluke
 
 import android.Manifest
 import android.content.Intent
@@ -146,17 +146,7 @@ fun OnboardingScreen(
             }
         }
     }
-
-    var timer by remember { mutableIntStateOf(5) }
-    LaunchedEffect(pagerState.currentPage) {
-        if (pagerState.currentPage == 2) {
-            timer = 5
-            while (timer > 0) {
-                delay(1000L.milliseconds)
-                timer -= 1
-            }
-        }
-    }
+}
 
     Scaffold(
         modifier = Modifier.fillMaxSize().navigationBarsPadding().statusBarsPadding(),
@@ -176,7 +166,6 @@ fun OnboardingScreen(
                         topStart = 16.dp, topEnd = 16.dp, bottomStart = 4.dp, bottomEnd = 4.dp
                     )
                     
-                    val paginationIndicatorsAndShapes = listOf(cookieShape7Indicator, pebbleShapeIndicator, archShapeIndicatorRound)
                     
                     Row(
                         horizontalArrangement = Arrangement.Center,
@@ -184,39 +173,28 @@ fun OnboardingScreen(
                         modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)
                     ) {
                         repeat(3) { iteration ->
-                            val isSelected = pagerState.currentPage == iteration
-                            val color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f)
-                            val shape = if (isSelected) {
-                                paginationIndicatorsAndShapes.getOrElse(iteration) { cookieShape7Indicator }
-                            } else {
-                                CircleShape
-                            }
-                            val size = if (isSelected) 22.dp else 12.dp
-                            Box(
-                                modifier = Modifier
-                                    .padding(6.dp)
-                                    .size(size)
-                                    .clip(shape)
-                                    .background(color)
-                                    .clickable {
-                                        scope.launch {
-                                            pagerState.animateScrollToPage(iteration)
-                                        }
-                                    }
-                            )
-                        }
+    val isSelected = pagerState.currentPage == iteration
+    val color = if (isSelected) MaterialTheme.colorScheme.primary
+                else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)
+    val width = if (isSelected) 24.dp else 8.dp
+    Box(
+        modifier = Modifier
+            .padding(4.dp)
+            .size(width = width, height = 8.dp)
+            .clip(CircleShape)
+            .background(color)
+            .clickable { scope.launch { pagerState.animateScrollToPage(iteration) } }
+    )
+}
                     }
 
-                    val buttonText = when (pagerState.currentPage) {
+                   val buttonText = when (pagerState.currentPage) {
                         0 -> resourceContext.getString(R.string.ui_let_s_start)
-                        1 -> if (permissionsGranted) resourceContext.getString(R.string.ui_continue) else resourceContext.getString(R.string.ui_grant_permissions)
-                        else -> if (timer > 0) resourceContext.getString(R.string.ui_let_s_go_ds, timer) else resourceContext.getString(R.string.ui_let_s_go)
+                        1 -> if (permissionsGranted) resourceContext.getString(R.string.ui_continue)
+                            else resourceContext.getString(R.string.ui_grant_permissions)
+                        else -> resourceContext.getString(R.string.ui_let_s_go)
                     }
-                    val isEnabled = when (pagerState.currentPage) {
-                        0 -> true
-                        1 -> true
-                        else -> timer <= 0
-                    }
+                    val isEnabled = true
 
                     Button(
                         onClick = {
@@ -230,6 +208,7 @@ fun OnboardingScreen(
                             }
                         },
                         enabled = isEnabled,
+                        shape = RoundedCornerShape(16.dp), 
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(56.dp)
@@ -339,7 +318,7 @@ fun PermissionsPage(isGranted: Boolean, attempts: Int, openSettings: () -> Unit)
         ) {
             // Bluetooth Permission item
             Surface(
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                color = MaterialTheme.colorScheme.surfaceVariant,
                 shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp, bottomStart = 4.dp, bottomEnd = 4.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -358,7 +337,7 @@ fun PermissionsPage(isGranted: Boolean, attempts: Int, openSettings: () -> Unit)
 
             // Location Permission item
             Surface(
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                color = MaterialTheme.colorScheme.surfaceVariant,
                 shape = RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp, bottomStart = 28.dp, bottomEnd = 28.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -454,3 +433,4 @@ fun ConnectionGuidePage() {
         Spacer(Modifier.height(80.dp))
     }
 }
+

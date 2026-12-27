@@ -1,4 +1,4 @@
-package dev.arnv.bluke.ui
+﻿package dev.arnv.bluke.ui
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.util.Log
@@ -629,12 +629,12 @@ fun HomeScreen(
                 1, 2, 4, InputMode.PHONE_KEYBOARD.id -> {
                     val darkScheme = darkColorScheme(
                         primary = MaterialTheme.colorScheme.primary,
-                        background = Color(0xFF141218),
-                        surface = Color(0xFF141218),
-                        surfaceVariant = Color(0xFF2B2930),
+                        background = dev.arnv.bluke.ui.theme.Neutral10,
+                        surface = dev.arnv.bluke.ui.theme.Neutral10,
+                        surfaceVariant = dev.arnv.bluke.ui.theme.Neutral20,
                         onBackground = Color(0xFFE6E0E9),
                         onSurface = Color(0xFFE6E0E9),
-                        onSurfaceVariant = Color(0xFFCBC4D0)
+                        onSurfaceVariant = dev.arnv.bluke.ui.theme.Neutral80
                     )
                     MaterialTheme(colorScheme = darkScheme) {
                         when (launchMode) {
@@ -1399,3 +1399,4 @@ private fun TroubleshootingNudgeCard(
         }
     }
 }
+
