@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Bluke</string>
+    <string name="app_name">Kursor</string>
     <string name="bluetooth_session_channel">Bluetooth session</string>
     <string name="bluetooth_session_notification">Keep Bluetooth controls connected while switching apps.</string>
     <string name="ui_back">Back</string>
@@ -172,7 +172,7 @@
     <string name="ui_text_size_d">Text size: %1$d%%</string>
     <string name="ui_reset_this_key_to_its_group">Reset this key to its group</string>
     <string name="ui_key_sounds">Key sounds</string>
-    <string name="ui_choose_one_sound_profile_for_every_key_press_imported_mechvibes_packs_li">Choose one sound profile for every key press. Imported Mechvibes packs live beside Bluke\'s built-in switch sounds and can be reached by the keyboard toolbar cycle.</string>
+    <string name="ui_choose_one_sound_profile_for_every_key_press_imported_mechvibes_packs_li">Choose one sound profile for every key press. Imported Mechvibes packs live beside Kursor\'s built-in switch sounds and can be reached by the keyboard toolbar cycle.</string>
     <string name="ui_sound_profiles">Sound profiles</string>
     <string name="ui_imported_packs_will_appear_in_this_same_list">Imported packs will appear in this same list.</string>
     <string name="ui_built_in">Built-in</string>
@@ -182,7 +182,7 @@
     <string name="ui_could_not_read_the_selected_file">Could not read the selected file.</string>
     <string name="ui_imported_and_selected_s">Imported and selected %1$s.</string>
     <string name="ui_s_is_already_imported">%1$s is already imported.</string>
-    <string name="ui_this_removes_the_imported_pack_from_bluke_built_in_sounds_are_not_affect">This removes the imported pack from Bluke. Built-in sounds are not affected.</string>
+    <string name="ui_this_removes_the_imported_pack_from_bluke_built_in_sounds_are_not_affect">This removes the imported pack from Kursor. Built-in sounds are not affected.</string>
     <string name="ui_deleted_s">Deleted %1$s.</string>
     <string name="ui_could_not_delete_s">Could not delete %1$s.</string>
     <string name="ui_delete_named_item">Delete %1$s</string>
@@ -210,14 +210,14 @@
     <string name="ui_i_understand_d">I Understand (%1$d)</string>
     <string name="ui_connect_a_new_host">Connect a new host</string>
     <string name="ui_make_the_computer_tv_tablet_or_phone_visible_in_its_bluetooth_settings">Make the computer, TV, tablet, or phone visible in its Bluetooth settings.</string>
-    <string name="ui_scan_in_bluke_and_tap_the_host_name">Scan in Bluke and tap the host name.</string>
+    <string name="ui_scan_in_bluke_and_tap_the_host_name">Scan in Kursor and tap the host name.</string>
     <string name="ui_accept_the_matching_pairing_prompt_on_both_devices">Accept the matching pairing prompt on both devices.</string>
-    <string name="ui_wait_for_bluke_s_status_dot_to_turn_green_before_sending_input">Wait for Bluke\'s status dot to turn green before sending input.</string>
+    <string name="ui_wait_for_bluke_s_status_dot_to_turn_green_before_sending_input">Wait for Kursor\'s status dot to turn green before sending input.</string>
     <string name="ui_repair_a_stale_pairing">Repair a stale pairing</string>
     <string name="ui_forget_the_host_in_this_phone_s_bluetooth_settings">Forget the host in this phone\'s Bluetooth settings.</string>
-    <string name="ui_remove_bluke_or_this_phone_from_the_host_s_bluetooth_settings">Remove Bluke or this phone from the host\'s Bluetooth settings.</string>
-    <string name="ui_toggle_bluetooth_on_both_sides_then_pair_again_from_bluke">Toggle Bluetooth on both sides, then pair again from Bluke.</string>
-    <string name="ui_reinstalling_bluke_alone_does_not_clear_the_host_s_cached_hid_layout">Reinstalling Bluke alone does not clear the host\'s cached HID layout.</string>
+    <string name="ui_remove_bluke_or_this_phone_from_the_host_s_bluetooth_settings">Remove Kursor or this phone from the host\'s Bluetooth settings.</string>
+    <string name="ui_toggle_bluetooth_on_both_sides_then_pair_again_from_bluke">Toggle Bluetooth on both sides, then pair again from Kursor.</string>
+    <string name="ui_reinstalling_bluke_alone_does_not_clear_the_host_s_cached_hid_layout">Reinstalling Kursor alone does not clear the host\'s cached HID layout.</string>
     <string name="ui_pairing_was_refused">Pairing was refused</string>
     <string name="ui_a_refusal_means_the_host_or_phone_rejected_the_request_it_does_not_prove">A refusal means the host or phone rejected the request; it does not prove HID is unsupported.</string>
     <string name="ui_retry_once_and_accept_every_prompt_on_both_devices">Retry once and accept every prompt on both devices.</string>
@@ -226,7 +226,7 @@
     <string name="ui_choose_native_for_windows_linux_games_android_for_android_games_or_web_w">Choose Native for Windows/Linux games, Android for Android games, or Web when a browser game ignores directions.</string>
     <string name="ui_tap_the_controller_mode_button_to_cycle_native_android_web_hold_it_to_op">Tap the controller mode button to cycle Native / Android / Web. Hold it to open Controller compatibility settings. All modes switch live without reconnecting. After updating to the shared controller descriptor, forget both devices and pair again once; subsequent mode switches need no re-pairing.</string>
     <string name="ui_for_steam_enable_the_controller_in_steam_input_and_verify_it_in_steam_s_">For Steam, enable the controller in Steam Input and verify it in Steam\'s controller test or the operating system\'s game-controller panel.</string>
-    <string name="ui_bluke_is_a_generic_hid_gamepad_not_an_xbox_xinput_device_some_newer_wind">Bluke is a generic HID gamepad, not an Xbox XInput device. Some newer Windows games accept only XInput without a compatibility layer.</string>
+    <string name="ui_bluke_is_a_generic_hid_gamepad_not_an_xbox_xinput_device_some_newer_wind">Kursor is a generic HID gamepad, not an Xbox XInput device. Some newer Windows games accept only XInput without a compatibility layer.</string>
     <string name="ui_platform_limitations">Platform limitations</string>
     <string name="ui_support_depends_on_the_phone_firmware_exposing_android_s_bluetooth_hid_d">Support depends on the phone firmware exposing Android\'s Bluetooth HID Device role.</string>
     <string name="ui_apple_hosts_may_pair_but_can_restrict_composite_keyboard_pointer_or_game">Apple hosts may pair but can restrict composite keyboard, pointer, or gamepad functions; behavior varies by iOS/iPadOS release.</string>
@@ -282,14 +282,14 @@
     <string name="ui_filter_logs">Filter logs...</string>
     <string name="ui_bluetooth_pairing_refresh_required">Bluetooth pairing refresh required</string>
     <string name="ui_updated_to_v_s">Updated to v%1$s</string>
-    <string name="ui_bluke_now_uses_one_shared_hid_descriptor_for_native_android_and_web_but_">Bluke now uses one shared HID descriptor for Native, Android and Web, but Bluetooth hosts cache the old layout. To use the new controls, forget the host on this phone, remove Bluke on the host, then pair again once. Reinstalling the app alone is not enough. After this one-time refresh, all controller modes switch live without reconnecting or re-pairing.</string>
+    <string name="ui_bluke_now_uses_one_shared_hid_descriptor_for_native_android_and_web_but_">Kursor now uses one shared HID descriptor for Native, Android and Web, but Bluetooth hosts cache the old layout. To use the new controls, forget the host on this phone, remove Kursor on the host, then pair again once. Reinstalling the app alone is not enough. After this one-time refresh, all controller modes switch live without reconnecting or re-pairing.</string>
     <string name="ui_we_ve_added_new_features_and_made_significant_underlying_changes_to_the_">We\'ve added new features and made significant underlying changes to the controller!\nFor detailed information, see the changelog.</string>
     <string name="ui_got_it">Got it</string>
     <string name="ui_changelog">Changelog</string>
     <string name="ui_before_using_the_gamepad">Before using the gamepad</string>
     <string name="ui_choose_native_for_windows_linux_games_android_for_games_on_android_or_we">Choose Native for Windows/Linux games, Android for games on Android, or Web when a browser game ignores directions. Tap the controller mode button to switch; hold it to open settings.</string>
-    <string name="ui_on_windows_some_newer_games_accept_only_xbox_xinput_controllers_bluke_is">On Windows, some newer games accept only Xbox XInput controllers. Bluke is a standard Bluetooth HID gamepad, so Steam Input or another compatibility layer may be needed.</string>
-    <string name="ui_if_the_host_cached_an_older_bluke_controller_layout_forget_bluke_on_both">If the host cached an older Bluke controller layout, forget Bluke on both devices and pair again once.</string>
+    <string name="ui_on_windows_some_newer_games_accept_only_xbox_xinput_controllers_bluke_is">On Windows, some newer games accept only Xbox XInput controllers. Kursor is a standard Bluetooth HID gamepad, so Steam Input or another compatibility layer may be needed.</string>
+    <string name="ui_if_the_host_cached_an_older_bluke_controller_layout_forget_bluke_on_both">If the host cached an older Kursor controller layout, forget Kursor on both devices and pair again once.</string>
     <string name="ui_open_gamepad">Open gamepad</string>
     <string name="ui_not_now">Not now</string>
     <string name="ui_cycle_input_mode">Cycle Input Mode</string>
@@ -299,7 +299,7 @@
     <string name="ui_launch_keyboard">Launch Keyboard</string>
     <string name="ui_launch_icon">Launch Icon</string>
     <string name="ui_having_trouble_connecting">Having trouble connecting?</string>
-    <string name="ui_if_you_paired_through_bluetooth_settings_forget_the_pairing_on_both_devi">If you paired through Bluetooth settings, forget the pairing on both devices, then use Scan in Bluke to pair and connect again.</string>
+    <string name="ui_if_you_paired_through_bluetooth_settings_forget_the_pairing_on_both_devi">If you paired through Bluetooth settings, forget the pairing on both devices, then use Scan in Kursor to pair and connect again.</string>
     <string name="ui_check_both_pairing_prompts_or_follow_the_safe_repair_steps_a_slow_attemp">Check both pairing prompts or follow the safe repair steps. A slow attempt does not automatically mean this phone is incompatible.</string>
     <string name="ui_dismiss">Dismiss</string>
     <string name="ui_d_more_clicks_to_activate">%1$d more clicks to activate</string>
@@ -336,7 +336,7 @@
     <string name="ui_smartwatch">Smartwatch</string>
     <string name="ui_bluetooth_device">Bluetooth Device</string>
     <string name="ui_verifying_that_this_phone_s_firmware_provides_the_bluetooth_hid_device_r">Verifying that this phone\'s firmware provides the Bluetooth HID Device role. This can take a few seconds.</string>
-    <string name="ui_bluke_could_not_access_the_bluetooth_hid_device_role_after_repeated_atte">Bluke could not access the Bluetooth HID Device role after repeated attempts. This device\'s firmware may omit or disable the role required for keyboard, mouse, and gamepad output.</string>
+    <string name="ui_bluke_could_not_access_the_bluetooth_hid_device_role_after_repeated_atte">Kursor could not access the Bluetooth HID Device role after repeated attempts. This device\'s firmware may omit or disable the role required for keyboard, mouse, and gamepad output.</string>
     <string name="ui_compatibility_depends_on_the_exact_firmware_not_just_the_phone_brand_or_">Compatibility depends on the exact firmware, not just the phone brand or model. Restart Bluetooth and retry before treating the device as unsupported.</string>
     <string name="ui_turn_on_bluetooth">Turn On Bluetooth</string>
     <string name="ui_up">Up</string>
