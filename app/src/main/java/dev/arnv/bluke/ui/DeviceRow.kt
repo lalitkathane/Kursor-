@@ -54,7 +54,6 @@ enum class DeviceType(
         }
 }
 
-
 /**
  * Keyword and Bluetooth major class categorization helper
  */
@@ -348,5 +347,3 @@ fun DeviceRow(
         }
     }
 }
-
-

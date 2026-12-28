@@ -373,7 +373,11 @@ fun PermissionsPage(isGranted: Boolean, attempts: Int, openSettings: () -> Unit)
                             Text(stringResource(R.string.ui_permissions_missing), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onErrorContainer)
                         }
                         Spacer(Modifier.height(8.dp))
-                        Text(stringResource(R.string.ui_if_you_denied_prompts_you_might_need_to_enable_them_in_settings), style = MaterialTheme.colorScheme.onErrorContainer)
+                        Text(
+                            stringResource(R.string.ui_if_you_denied_prompts_you_might_need_to_enable_them_in_settings),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onErrorContainer
+                        )
                         Spacer(Modifier.height(8.dp))
                         TextButton(onClick = openSettings) {
                             Text(stringResource(R.string.ui_open_settings), color = MaterialTheme.colorScheme.onErrorContainer)
