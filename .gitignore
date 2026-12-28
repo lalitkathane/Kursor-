@@ -43,3 +43,6 @@ Thumbs.db
 
 # ref
 ref
+
+# local artifacts
+backup_*/
