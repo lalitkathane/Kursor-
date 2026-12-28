@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
@@ -40,7 +40,7 @@
         </activity>
         
         <activity android:name=".SettingsActivity" android:theme="@style/Theme.MyApplication" />
-        <activity android:name=".LanguageActivity" android:theme="@style/Theme.MyApplication" />
+        <activity android:name=".HomeLandingActivity" android:theme="@style/Theme.MyApplication" />
         <activity android:name=".LookAndFeelActivity" android:theme="@style/Theme.MyApplication" />
         <activity android:name=".KeyboardThemesActivity" android:theme="@style/Theme.MyApplication" />
         <activity android:name=".KeyboardSettingsActivity" android:theme="@style/Theme.MyApplication" />
@@ -50,9 +50,7 @@
         <activity android:name=".DarkThemeActivity" android:theme="@style/Theme.MyApplication" />
         <activity android:name=".BehaviorActivity" android:theme="@style/Theme.MyApplication" />
         <activity android:name=".QuickCycleActivity" android:theme="@style/Theme.MyApplication" />
-        <activity android:name=".AboutActivity" android:theme="@style/Theme.MyApplication" />
         <activity android:name=".LicensesActivity" android:theme="@style/Theme.MyApplication" />
-        <activity android:name=".HelpActivity" android:theme="@style/Theme.MyApplication" />
         <activity android:name=".OnboardingActivity" android:theme="@style/Theme.MyApplication" />
         <activity android:name=".DeveloperOptionsActivity" android:theme="@style/Theme.MyApplication" />
         <activity android:name=".DeveloperLogsActivity" android:theme="@style/Theme.MyApplication" />
@@ -65,3 +63,6 @@
     </application>
 
 </manifest>
+
+
+

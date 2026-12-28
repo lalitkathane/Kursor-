@@ -1,4 +1,4 @@
-package dev.arnv.bluke.ui
+﻿package dev.arnv.bluke.ui
 
 import android.content.Context
 import android.content.ContextWrapper
@@ -919,7 +919,7 @@ private fun MultimediaTopBar(
             Text(hostLabel, color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold)
             ReconnectHostButton(btManager, iconOnly = true)
             if (!isConnected) {
-                Text("[offline]", color = Color.White.copy(alpha = 0.45f), fontSize = 9.sp)
+                Text("[offline]", color = Color.White.copy(alpha = 0.45f), style = MaterialTheme.typography.labelSmall)
             }
         }
 
@@ -930,12 +930,12 @@ private fun MultimediaTopBar(
             ToolbarPill(onClick = onSensitivityChange) {
                 Icon(Icons.Default.Speed, "Sensitivity", tint = Color.White, modifier = Modifier.size(12.dp))
                 Spacer(Modifier.width(4.dp))
-                Text("${sensitivity}x", color = Color.White, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                Text("${sensitivity}x", color = Color.White, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
             }
             ToolbarPill(onClick = onScrollSensitivityChange) {
                 Icon(Icons.Default.KeyboardArrowUp, "Scroll speed", tint = Color.White, modifier = Modifier.size(12.dp))
                 Spacer(Modifier.width(4.dp))
-                Text("${scrollSensitivity}x", color = Color.White, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                Text("${scrollSensitivity}x", color = Color.White, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
             }
             Surface(
                 onClick = onToggleVibration,
@@ -965,3 +965,6 @@ private tailrec fun Context.findRemoteVolumeKeyHost(): RemoteVolumeKeyHost? = wh
     is ContextWrapper -> if (baseContext === this) null else baseContext.findRemoteVolumeKeyHost()
     else -> null
 }
+
+
+

@@ -1,4 +1,4 @@
-package dev.arnv.bluke.utils
+﻿package dev.arnv.bluke.utils
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -36,7 +36,7 @@ object DeveloperLogManager {
     val isEnabled: Boolean
         get() = prefs?.getBoolean("is_developer_mode", false) ?: false
 
-    // Call this once on app startup or in AboutActivity when toggled
+    // Call this once on app startup or in (removed)
     fun init(context: Context) {
         prefs = context.getSharedPreferences("app_prefs", Context.MODE_PRIVATE)
         updateAutoSaveConfig(context)
@@ -96,3 +96,5 @@ object DeveloperLogManager {
         }
     }
 }
+
+

@@ -50,10 +50,12 @@ import kotlin.time.Duration.Companion.milliseconds
 
 class OnboardingActivity : BlukeActivity() {
 
+    private var onPermissionsResult: ((Boolean) -> Unit)? = null
+
     private val permissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
-    ) { _ ->
-        // Handle result in compose via state
+    ) { result ->
+        onPermissionsResult?.invoke(result.values.all { it })
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -63,28 +65,16 @@ class OnboardingActivity : BlukeActivity() {
         setContent {
             MyApplicationTheme {
                 OnboardingScreen(
-                    onComplete = {
-                        val prefs = getSharedPreferences("app_prefs", MODE_PRIVATE)
-                        prefs.edit {
-                            putBoolean("has_seen_onboarding", true)
-                            putBoolean("has_seen_help", true)
-                            putInt("last_run_version_code", dev.arnv.bluke.BuildConfig.VERSION_CODE)
-                            putInt(HID_DESCRIPTOR_REVISION_PREFERENCE, CURRENT_HID_DESCRIPTOR_REVISION)
-                        }
-                        startActivity(Intent(this@OnboardingActivity, MainActivity::class.java))
-                        finish()
-                    },
+                    onComplete = { /* same */ },
                     requestPermissions = { launchPermissions() },
+                    registerResult = { cb -> onPermissionsResult = cb },
                     checkPermissions = { hasRequiredPermissions() },
-                    openSettings = {
-                        val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
-                        intent.data = Uri.fromParts("package", packageName, null)
-                        startActivity(intent)
-                    }
+                    registerPermissionCallback = { cb -> onPermissionsResult = cb },
+                    openSettings = { /* same */ }
                 )
             }
         }
-    }
+    }         
 
     private fun launchPermissions() {
         val permissions = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -128,6 +118,7 @@ class OnboardingActivity : BlukeActivity() {
 fun OnboardingScreen(
     onComplete: () -> Unit,
     requestPermissions: () -> Unit,
+    registerResult: ((Boolean) -> Unit) -> Unit,
     checkPermissions: () -> Boolean,
     openSettings: () -> Unit
 ) {
@@ -136,17 +127,17 @@ fun OnboardingScreen(
     val scope = rememberCoroutineScope()
 
     var permissionsGranted by remember { mutableStateOf(checkPermissions()) }
-    var permissionAttempts by remember { mutableIntStateOf(0) }
+    var permissionDenied by remember { mutableStateOf(false) }
 
-    // Check permissions periodically
-    LaunchedEffect(pagerState.currentPage) {
-        if (pagerState.currentPage == 1) {
-            while (true) {
-                permissionsGranted = checkPermissions()
-                delay(500L.milliseconds)
-            }
+    LaunchedEffect(Unit) {
+        registerResult { allGranted ->
+            permissionDenied = !allGranted
+            permissionsGranted = checkPermissions()
         }
     }
+
+    // Check permissions periodically
+    
 
     Scaffold(
         modifier = Modifier.fillMaxSize().navigationBarsPadding().statusBarsPadding(),
@@ -192,7 +183,6 @@ fun OnboardingScreen(
                     Button(
                         onClick = {
                             if (pagerState.currentPage == 1 && !permissionsGranted) {
-                                permissionAttempts++
                                 requestPermissions()
                             } else if (pagerState.currentPage < 2) {
                                 scope.launch { pagerState.animateScrollToPage(pagerState.currentPage + 1) }
@@ -225,7 +215,7 @@ fun OnboardingScreen(
         ) { page ->
             when (page) {
                 0 -> WelcomePage()
-                1 -> PermissionsPage(permissionsGranted, permissionAttempts, openSettings)
+                1 -> PermissionsPage(permissionsGranted, permissionDenied, openSettings)
                 2 -> ConnectionGuidePage()
             }
         }
@@ -274,7 +264,7 @@ fun WelcomePage() {
 }
 
 @Composable
-fun PermissionsPage(isGranted: Boolean, attempts: Int, openSettings: () -> Unit) {
+fun PermissionsPage(isGranted: Boolean, permissionDenied: Boolean, openSettings: () -> Unit) {
     val resourceContext = LocalContext.current
     val context = LocalContext.current
     val hasLocation = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
@@ -312,7 +302,7 @@ fun PermissionsPage(isGranted: Boolean, attempts: Int, openSettings: () -> Unit)
         ) {
             Surface(
                 color = MaterialTheme.colorScheme.surfaceVariant,
-                shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp, bottomStart = 4.dp, bottomEnd = 4.dp),
+                shape = RoundedCornerShape(16.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -330,7 +320,7 @@ fun PermissionsPage(isGranted: Boolean, attempts: Int, openSettings: () -> Unit)
 
             Surface(
                 color = MaterialTheme.colorScheme.surfaceVariant,
-                shape = RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp, bottomStart = 28.dp, bottomEnd = 28.dp),
+                shape = RoundedCornerShape(16.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -361,7 +351,7 @@ fun PermissionsPage(isGranted: Boolean, attempts: Int, openSettings: () -> Unit)
                         Text(stringResource(R.string.ui_all_permissions_granted), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onTertiaryContainer)
                     }
                 }
-            } else if (attempts > 0) {
+            } else if (permissionDenied) {
                 Surface(
                     color = MaterialTheme.colorScheme.errorContainer,
                     shape = MaterialTheme.shapes.medium
@@ -429,3 +419,14 @@ fun ConnectionGuidePage() {
         Spacer(Modifier.height(80.dp))
     }
 }
+
+
+
+
+
+
+
+
+
+
+

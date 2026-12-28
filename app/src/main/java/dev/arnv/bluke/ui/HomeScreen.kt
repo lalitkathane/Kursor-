@@ -54,7 +54,6 @@ import androidx.compose.ui.res.stringResource
 import dev.arnv.bluke.R
 import dev.arnv.bluke.KeyboardThemesActivity
 import dev.arnv.bluke.KeyboardLayoutsActivity
-import dev.arnv.bluke.HelpActivity
 import dev.arnv.bluke.QuickCycleActivity
 import dev.arnv.bluke.SoundPacksActivity
 import androidx.compose.ui.unit.sp
@@ -1218,7 +1217,6 @@ fun HomeScreen(
                                         offerSettingsPairingHelp = offerSettingsPairingHelp,
                                         onScan = { btManager.startScanning() },
                                         onOpenHelp = {
-                                            context.startActivity(Intent(context, HelpActivity::class.java))
                                         },
                                         onDismiss = {
                                             showTroubleshootingNudge = false
@@ -1399,4 +1397,6 @@ private fun TroubleshootingNudgeCard(
         }
     }
 }
+
+
 

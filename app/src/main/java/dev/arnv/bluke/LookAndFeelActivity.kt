@@ -47,12 +47,11 @@ class LookAndFeelActivity : BlukeActivity() {
             MyApplicationTheme {
                 var dynamicColor by remember { mutableStateOf(sharedPrefs.getBoolean("dynamic_color", isDynamicColorDefault)) }
                 var accentColorIndex by remember { mutableIntStateOf(sharedPrefs.getInt("accent_color_index", 0)) }
-                var paletteStyleState by remember { mutableStateOf(sharedPrefs.getString("palette_style", "Tonal Spot") ?: "Tonal Spot") }
                 
                 var hapticsEnabled by remember { mutableStateOf(sharedPrefs.getBoolean("haptics_enabled", true)) }
                 var keySoundEnabled by remember { mutableStateOf(sharedPrefs.getBoolean("key_sound_enabled", true)) }
                 
-                var showPaletteDialog by remember { mutableStateOf(false) }
+                
                 val themeMode by themeModeState
                 
                 val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
@@ -206,54 +205,12 @@ class LookAndFeelActivity : BlukeActivity() {
                                         )
                                     }
                                 ),
-                                SettingsItemData(
-                                    title = resourceContext.getString(R.string.ui_palette_style),
-                                    subtitle = resourceContext.getString(when (paletteStyleState) {
-                                        "Vibrant" -> R.string.ui_vibrant
-                                        "Expressive" -> R.string.ui_expressive
-                                        "Rainbow" -> R.string.ui_rainbow
-                                        "Fruit Salad" -> R.string.ui_fruit_salad
-                                        "Fidelity" -> R.string.ui_fidelity
-                                        "Content" -> R.string.ui_content
-                                        "Neutral" -> R.string.ui_neutral
-                                        "Monochrome" -> R.string.ui_monochrome
-                                        else -> R.string.ui_tonal_spot
-                                    }),
-                                    icon = { Icon(Icons.Default.Palette, null, tint = MaterialTheme.colorScheme.primary) },
-                                    onClick = { showPaletteDialog = true }
-                                )
                             )
                         )
                         
-                        if (showPaletteDialog) {
-                            AlertDialog(
-                                onDismissRequest = { showPaletteDialog = false },
-                                title = { Text(stringResource(R.string.ui_palette_style)) },
-                                text = {
-                                    Column {
-                                        listOf("Tonal Spot" to R.string.ui_tonal_spot, "Vibrant" to R.string.ui_vibrant, "Expressive" to R.string.ui_expressive, "Rainbow" to R.string.ui_rainbow, "Fruit Salad" to R.string.ui_fruit_salad, "Fidelity" to R.string.ui_fidelity, "Content" to R.string.ui_content, "Neutral" to R.string.ui_neutral, "Monochrome" to R.string.ui_monochrome).forEach { (option, label) ->
-                                            Row(
-                                                verticalAlignment = Alignment.CenterVertically,
-                                                modifier = Modifier.fillMaxWidth().clickable { 
-                                                    paletteStyleState = option
-                                                    sharedPrefs.edit { putString("palette_style", option) }
-                                                    showPaletteDialog = false 
-                                                }.padding(vertical = 8.dp)
-                                            ) {
-                                                RadioButton(selected = option == paletteStyleState, onClick = null)
-                                                Spacer(Modifier.width(16.dp))
-                                                Text(stringResource(label))
-                                            }
-                                        }
+                                                                }
                                     }
                                 },
-                                confirmButton = {
-                                    TextButton(onClick = { showPaletteDialog = false }) { Text(stringResource(R.string.ui_confirm)) }
-                                },
-                                dismissButton = {
-                                    TextButton(onClick = { showPaletteDialog = false }) { Text(stringResource(R.string.ui_cancel)) }
-                                }
-                            )
                         }
                         
                         SettingsCardGroup(
@@ -317,6 +274,10 @@ class LookAndFeelActivity : BlukeActivity() {
         themeModeState.intValue = sharedPrefs.getInt("theme_mode", 0)
     }
 }
+
+
+
+
 
 
 

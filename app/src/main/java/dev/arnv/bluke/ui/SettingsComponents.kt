@@ -49,7 +49,7 @@ fun SettingsCardGroup(
                         Modifier.clickable { item.onClick.invoke() }
                     } else Modifier
                     
-                    val paddingVertical = if (item.subtitle == null && item.icon == null) 12.dp else 20.dp
+                    val paddingVertical = 16.dp
                     Row(
                         modifier = modifier.padding(horizontal = 24.dp, vertical = paddingVertical),
                         verticalAlignment = Alignment.CenterVertically
@@ -155,4 +155,7 @@ fun SettingsItem(
         }
     }
 }
+
+
+
 

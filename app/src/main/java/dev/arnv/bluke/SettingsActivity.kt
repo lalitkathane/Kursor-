@@ -1,4 +1,4 @@
-package dev.arnv.bluke
+﻿package dev.arnv.bluke
 
 import androidx.compose.ui.res.stringResource
 import android.content.Intent
@@ -48,6 +48,31 @@ class SettingsActivity : BlukeActivity() {
                 
                 val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
 
+                var showResetDialog by remember { mutableStateOf(false) }
+
+                if (showResetDialog) {
+                    AlertDialog(
+                        onDismissRequest = { showResetDialog = false },
+                        icon = { Icon(Icons.Default.DeleteForever, null, tint = MaterialTheme.colorScheme.error) },
+                        title = { Text("Reset all settings?") },
+                        text = { Text("This clears every preference: theme, accent color, keyboard layout, sound packs, cycle selections, and connection history. You will be returned to onboarding.") },
+                        confirmButton = {
+                            TextButton(onClick = {
+                                showResetDialog = false
+                                sharedPrefs.edit { clear() }
+                                getSharedPreferences("keyboard_customization", MODE_PRIVATE).edit { clear() }
+                                val intent = Intent(this@SettingsActivity, OnboardingActivity::class.java)
+                                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                                startActivity(intent)
+                                finish()
+                            }) { Text("Reset", color = MaterialTheme.colorScheme.error) }
+                        },
+                        dismissButton = {
+                            TextButton(onClick = { showResetDialog = false }) { Text("Cancel") }
+                        }
+                    )
+                }
+
                 Scaffold(
                     modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
                     topBar = {
@@ -74,20 +99,6 @@ class SettingsActivity : BlukeActivity() {
                         verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
                         Spacer(Modifier.height(8.dp))
-                        SettingsCardGroup(
-                            title = resourceContext.getString(R.string.ui_general),
-                            items = listOf(
-                                SettingsItemData(
-                                    title = resourceContext.getString(R.string.ui_language),
-                                    subtitle = LanguagePreferences.get().nativeName
-                                        ?: resourceContext.getString(R.string.ui_follow_system),
-                                    icon = { Icon(Icons.Default.Language, null, tint = MaterialTheme.colorScheme.primary) },
-                                    onClick = {
-                                        startActivity(Intent(this@SettingsActivity, LanguageActivity::class.java))
-                                    }
-                                ),
-                            )
-                        )
                         SettingsCardGroup(
                             title = resourceContext.getString(R.string.ui_personalization),
                             items = listOf(
@@ -130,40 +141,45 @@ class SettingsActivity : BlukeActivity() {
                                 ),
                             )
                         )
-                        SettingsCardGroup(
-                            title = resourceContext.getString(R.string.ui_support),
-                            items = listOf(
-                                SettingsItemData(
-                                    title = resourceContext.getString(R.string.ui_help_troubleshooting),
-                                    subtitle = resourceContext.getString(R.string.ui_pairing_repair_controller_setup_browser_games_and_limitations),
-                                    icon = { Icon(Icons.AutoMirrored.Filled.HelpOutline, null, tint = MaterialTheme.colorScheme.primary) },
-                                    onClick = {
-                                        startActivity(Intent(this@SettingsActivity, HelpActivity::class.java))
-                                    }
-                                ),
-                                SettingsItemData(
-                                    title = resourceContext.getString(R.string.ui_about),
-                                    subtitle = resourceContext.getString(R.string.ui_version_contributors_licenses_and_support),
-                                    icon = { Icon(Icons.Default.Info, null, tint = MaterialTheme.colorScheme.primary) },
-                                    onClick = { 
-                                        startActivity(Intent(this@SettingsActivity, AboutActivity::class.java))
-                                    }
-                                )
-                            ).let { baseList ->
-                                if (isDevMode) {
-                                    baseList + SettingsItemData(
+                        if (isDevMode) {
+                            SettingsCardGroup(
+                                title = "Developer",
+                                items = listOf(
+                                    SettingsItemData(
                                         title = resourceContext.getString(R.string.ui_developer_options),
                                         subtitle = resourceContext.getString(R.string.ui_testing_and_debugging_controls),
                                         icon = { Icon(Icons.Default.Code, null, tint = MaterialTheme.colorScheme.primary) },
-                                        onClick = { 
-                                            startActivity(Intent(this@SettingsActivity, DeveloperOptionsActivity::class.java))
-                                        }
+                                        onClick = { startActivity(Intent(this@SettingsActivity, DeveloperOptionsActivity::class.java)) }
                                     )
-                                } else {
-                                    baseList
-                                }
-                            }
-                        )
+                                )
+                            )
+                        }
+                        if (isDevMode) {
+                            SettingsCardGroup(
+                                title = "Developer",
+                                items = listOf(
+                                    SettingsItemData(
+                                        title = resourceContext.getString(R.string.ui_developer_options),
+                                        subtitle = resourceContext.getString(R.string.ui_testing_and_debugging_controls),
+                                        icon = { Icon(Icons.Default.Code, null, tint = MaterialTheme.colorScheme.primary) },
+                                        onClick = { startActivity(Intent(this@SettingsActivity, DeveloperOptionsActivity::class.java)) }
+                                    )
+                                )
+                            )
+                        }
+                        if (isDevMode) {
+                            SettingsCardGroup(
+                                title = "Developer",
+                                items = listOf(
+                                    SettingsItemData(
+                                        title = resourceContext.getString(R.string.ui_developer_options),
+                                        subtitle = resourceContext.getString(R.string.ui_testing_and_debugging_controls),
+                                        icon = { Icon(Icons.Default.Code, null, tint = MaterialTheme.colorScheme.primary) },
+                                        onClick = { startActivity(Intent(this@SettingsActivity, DeveloperOptionsActivity::class.java)) }
+                                    )
+                                )
+                            )
+                        }
                         Spacer(Modifier.height(32.dp))
                     }
                 }
@@ -171,3 +187,8 @@ class SettingsActivity : BlukeActivity() {
         }
     }
 }
+
+
+
+
+

@@ -1,4 +1,4 @@
-package dev.arnv.bluke.ui.theme
+﻿package dev.arnv.bluke.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -86,7 +86,6 @@ fun MyApplicationTheme(
     var accentColorIndex by remember { mutableIntStateOf(prefs.getInt("accent_color_index", 0)) }
     var themeMode by remember { mutableIntStateOf(prefs.getInt("theme_mode", 0)) }
     var highContrastMode by remember { mutableStateOf(prefs.getBoolean("high_contrast_mode", false)) }
-    var paletteStyle by remember { mutableStateOf(prefs.getString("palette_style", "Tonal Spot") ?: "Tonal Spot") }
 
     DisposableEffect(context) {
         val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { p, key ->
@@ -94,17 +93,12 @@ fun MyApplicationTheme(
                 "dynamic_color" -> dynamicColor = p.getBoolean("dynamic_color", dynamicDefault)
                 "accent_color_index" -> accentColorIndex = p.getInt("accent_color_index", 0)
                 "theme_mode" -> themeMode = p.getInt("theme_mode", 0)
-                "high_contrast_mode" -> highContrastMode = p.getBoolean("high_contrast_mode", false)
-                "palette_style" -> paletteStyle = p.getString("palette_style", "Tonal Spot") ?: "Tonal Spot"
-            }
+                "high_contrast_mode" -> highContrastMode = p.getBoolean("high_contrast_mode", false)            }
         }
         prefs.registerOnSharedPreferenceChangeListener(listener)
         onDispose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
     }
-
-    val isMonochrome = paletteStyle == "Monochrome"
-    val isVibrant = paletteStyle == "Vibrant"
-    val rawAccent = if (isMonochrome) Color(0xFF6E6E6E)
+    val rawAccent = if (false) Color(0xFF6E6E6E)
                     else AccentColors.getOrElse(accentColorIndex) { AccentColors.first() }
 
     val useDarkTheme = when (themeMode) { 1 -> false; 2 -> true; else -> darkTheme }
@@ -123,7 +117,7 @@ fun MyApplicationTheme(
                 onPrimary = Blue10,
                 primaryContainer = rawAccent,                    // real color, not alpha
                 onPrimaryContainer = Color.White,
-                secondary = if (isVibrant) Blue80 else if (isMonochrome) Color.LightGray else DarkColorScheme.secondary,
+                secondary = if (isVibrant) Blue80 else DarkColorScheme.secondary,
                 background = if (highContrastMode) Color.Black else DarkColorScheme.background,
                 surface = if (highContrastMode) Color.Black else DarkColorScheme.surface,
                 surfaceVariant = if (highContrastMode) Color(0xFF1C1C1E) else DarkColorScheme.surfaceVariant
@@ -136,10 +130,11 @@ fun MyApplicationTheme(
                 onPrimary = Color.White,
                 primaryContainer = lerp(rawAccent, Color.White, 0.78f),
                 onPrimaryContainer = Color(0xFF001B3D),
-                secondary = if (isVibrant) Blue40 else if (isMonochrome) Color.DarkGray else LightColorScheme.secondary
+                secondary = if (isVibrant) Blue40 else LightColorScheme.secondary
             )
         }
     }
 
     MaterialTheme(colorScheme = scheme, typography = Typography, content = content)
 }
+
