@@ -59,8 +59,8 @@ class SettingsActivity : BlukeActivity() {
                         confirmButton = {
                             TextButton(onClick = {
                                 showResetDialog = false
-                                sharedPrefs.edit { clear() }
-                                getSharedPreferences("keyboard_customization", MODE_PRIVATE).edit { clear() }
+                                sharedPrefs.edit().clear().apply()
+                                getSharedPreferences("keyboard_customization", MODE_PRIVATE).edit().clear().apply()
                                 val intent = Intent(this@SettingsActivity, OnboardingActivity::class.java)
                                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                                 startActivity(intent)
@@ -187,6 +187,7 @@ class SettingsActivity : BlukeActivity() {
         }
     }
 }
+
 
 
 

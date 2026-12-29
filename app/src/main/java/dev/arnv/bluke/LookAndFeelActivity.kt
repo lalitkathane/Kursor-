@@ -208,11 +208,6 @@ class LookAndFeelActivity : BlukeActivity() {
                             )
                         )
                         
-                                                                }
-                                    }
-                                },
-                        }
-                        
                         SettingsCardGroup(
                             title = resourceContext.getString(R.string.ui_additional_settings),
                             items = listOf(
@@ -274,6 +269,7 @@ class LookAndFeelActivity : BlukeActivity() {
         themeModeState.intValue = sharedPrefs.getInt("theme_mode", 0)
     }
 }
+
 
 
 

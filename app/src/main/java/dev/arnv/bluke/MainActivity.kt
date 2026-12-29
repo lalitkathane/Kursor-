@@ -96,12 +96,8 @@ class MainActivity : BlukeActivity(), RemoteVolumeKeyHost {
                 android.Manifest.permission.ACCESS_COARSE_LOCATION
             )
         }
-        val alreadyGranted = permissions.all {
-            checkSelfPermission(it) == android.content.pm.PackageManager.PERMISSION_GRANTED
-        }
-        if (!alreadyGranted) val alreadyGranted = permissions.all { checkSelfPermission(it) == android.content.pm.PackageManager.PERMISSION_GRANTED }
+        val alreadyGranted = permissions.all { checkSelfPermission(it) == android.content.pm.PackageManager.PERMISSION_GRANTED }
         if (!alreadyGranted) permissionLauncher.launch(permissions)
-
         enableEdgeToEdge()
         setContent {
             MyApplicationTheme {
@@ -198,6 +194,8 @@ class MainActivity : BlukeActivity(), RemoteVolumeKeyHost {
         }
     }
 }
+
+
 
 
 
