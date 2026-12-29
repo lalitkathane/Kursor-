@@ -117,7 +117,7 @@ fun MyApplicationTheme(
                 onPrimary = Blue10,
                 primaryContainer = rawAccent,                    // real color, not alpha
                 onPrimaryContainer = Color.White,
-                secondary = ,
+                secondary = DarkColorScheme.secondary,
                 background = if (highContrastMode) Color.Black else DarkColorScheme.background,
                 surface = if (highContrastMode) Color.Black else DarkColorScheme.surface,
                 surfaceVariant = if (highContrastMode) Color(0xFF1C1C1E) else DarkColorScheme.surfaceVariant
@@ -130,12 +130,13 @@ fun MyApplicationTheme(
                 onPrimary = Color.White,
                 primaryContainer = lerp(rawAccent, Color.White, 0.78f),
                 onPrimaryContainer = Color(0xFF001B3D),
-                secondary = 
+                secondary = LightColorScheme.secondary
             )
         }
     }
 
     MaterialTheme(colorScheme = scheme, typography = Typography, content = content)
 }
+
 
 
