@@ -28,7 +28,7 @@ fun SettingsCardGroup(
     text = title.uppercase(),
     style = MaterialTheme.typography.labelMedium,
     color = MaterialTheme.colorScheme.primary,
-    modifier = Modifier.padding(start = 16.dp, bottom = 8.dp, top = 24.dp)
+    modifier = Modifier.padding(start = 16.dp, bottom = 8.dp, top = 12.dp)
 )
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -97,7 +97,7 @@ fun SettingsGroup(
                 text = title,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.padding(start = 32.dp, bottom = 8.dp, top = 24.dp)
+                modifier = Modifier.padding(start = 32.dp, bottom = 8.dp, top = 12.dp)
             )
         }
         Surface(
@@ -155,6 +155,7 @@ fun SettingsItem(
         }
     }
 }
+
 
 
 

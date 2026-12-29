@@ -73,7 +73,7 @@ class OnboardingActivity : BlukeActivity() {
                         putInt("last_run_version_code", dev.arnv.bluke.BuildConfig.VERSION_CODE)
                         putInt(HID_DESCRIPTOR_REVISION_PREFERENCE, CURRENT_HID_DESCRIPTOR_REVISION)
                     }
-                    startActivity(Intent(this@OnboardingActivity, HomeLandingActivity::class.java))
+                    startActivity(Intent(this@OnboardingActivity, MainActivity::class.java))
                     finish()
                 },
                     requestPermissions = { launchPermissions() },
@@ -94,9 +94,7 @@ class OnboardingActivity : BlukeActivity() {
             arrayOf(
                 Manifest.permission.BLUETOOTH_CONNECT,
                 Manifest.permission.BLUETOOTH_ADVERTISE,
-                Manifest.permission.BLUETOOTH_SCAN,
-                Manifest.permission.ACCESS_FINE_LOCATION,
-                Manifest.permission.ACCESS_COARSE_LOCATION
+                Manifest.permission.BLUETOOTH_SCAN
             )
         } else {
             arrayOf(
@@ -112,9 +110,7 @@ class OnboardingActivity : BlukeActivity() {
             arrayOf(
                 Manifest.permission.BLUETOOTH_CONNECT,
                 Manifest.permission.BLUETOOTH_ADVERTISE,
-                Manifest.permission.BLUETOOTH_SCAN,
-                Manifest.permission.ACCESS_FINE_LOCATION,
-                Manifest.permission.ACCESS_COARSE_LOCATION
+                Manifest.permission.BLUETOOTH_SCAN
             )
         } else {
             arrayOf(
@@ -280,8 +276,9 @@ fun WelcomePage() {
 fun PermissionsPage(isGranted: Boolean, permissionDenied: Boolean, openSettings: () -> Unit) {
     val resourceContext = LocalContext.current
     val context = LocalContext.current
-    val hasLocation = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
-        ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+    val hasLocation = Build.VERSION.SDK_INT < Build.VERSION_CODES.S &&
+        (ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
+         ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED)
     val hasBluetooth = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         ContextCompat.checkSelfPermission(context, Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED
     } else {
@@ -496,4 +493,7 @@ fun StepSection(
         }
     }
 }
+
+
+
 

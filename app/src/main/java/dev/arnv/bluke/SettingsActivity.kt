@@ -28,13 +28,14 @@ class SettingsActivity : BlukeActivity() {
     @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        
+
         setContent {
             val resourceContext = androidx.compose.ui.platform.LocalContext.current
             MyApplicationTheme {
                 val sharedPrefs = getSharedPreferences("app_prefs", MODE_PRIVATE)
                 val lifecycleOwner = LocalLifecycleOwner.current
                 var isDevMode by remember { mutableStateOf(sharedPrefs.getBoolean("is_developer_mode", false)) }
+                var showResetDialog by remember { mutableStateOf(false) }
 
                 DisposableEffect(lifecycleOwner) {
                     val observer = LifecycleEventObserver { _, event ->
@@ -45,10 +46,6 @@ class SettingsActivity : BlukeActivity() {
                     lifecycleOwner.lifecycle.addObserver(observer)
                     onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
                 }
-                
-                val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
-
-                var showResetDialog by remember { mutableStateOf(false) }
 
                 if (showResetDialog) {
                     AlertDialog(
@@ -73,6 +70,8 @@ class SettingsActivity : BlukeActivity() {
                     )
                 }
 
+                val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
+
                 Scaffold(
                     modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
                     topBar = {
@@ -96,9 +95,8 @@ class SettingsActivity : BlukeActivity() {
                             .fillMaxSize()
                             .padding(innerPadding)
                             .verticalScroll(rememberScrollState()),
-                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Spacer(Modifier.height(8.dp))
                         SettingsCardGroup(
                             title = resourceContext.getString(R.string.ui_personalization),
                             items = listOf(
@@ -106,7 +104,7 @@ class SettingsActivity : BlukeActivity() {
                                     title = resourceContext.getString(R.string.ui_look_feel),
                                     subtitle = resourceContext.getString(R.string.ui_app_colors_dark_theme_haptics_and_key_sounds),
                                     icon = { Icon(Icons.Default.ColorLens, null, tint = MaterialTheme.colorScheme.primary) },
-                                    onClick = { 
+                                    onClick = {
                                         startActivity(Intent(this@SettingsActivity, LookAndFeelActivity::class.java))
                                     }
                                 ),
@@ -135,7 +133,7 @@ class SettingsActivity : BlukeActivity() {
                                     title = resourceContext.getString(R.string.ui_behavior),
                                     subtitle = resourceContext.getString(R.string.ui_bluetooth_discovery_reconnect_and_remote_controls),
                                     icon = { Icon(Icons.Default.Settings, null, tint = MaterialTheme.colorScheme.primary) },
-                                    onClick = { 
+                                    onClick = {
                                         startActivity(Intent(this@SettingsActivity, BehaviorActivity::class.java))
                                     }
                                 ),
@@ -149,47 +147,28 @@ class SettingsActivity : BlukeActivity() {
                                         title = resourceContext.getString(R.string.ui_developer_options),
                                         subtitle = resourceContext.getString(R.string.ui_testing_and_debugging_controls),
                                         icon = { Icon(Icons.Default.Code, null, tint = MaterialTheme.colorScheme.primary) },
-                                        onClick = { startActivity(Intent(this@SettingsActivity, DeveloperOptionsActivity::class.java)) }
+                                        onClick = {
+                                            startActivity(Intent(this@SettingsActivity, DeveloperOptionsActivity::class.java))
+                                        }
                                     )
                                 )
                             )
                         }
-                        if (isDevMode) {
-                            SettingsCardGroup(
-                                title = "Developer",
-                                items = listOf(
-                                    SettingsItemData(
-                                        title = resourceContext.getString(R.string.ui_developer_options),
-                                        subtitle = resourceContext.getString(R.string.ui_testing_and_debugging_controls),
-                                        icon = { Icon(Icons.Default.Code, null, tint = MaterialTheme.colorScheme.primary) },
-                                        onClick = { startActivity(Intent(this@SettingsActivity, DeveloperOptionsActivity::class.java)) }
-                                    )
+                        SettingsCardGroup(
+                            title = "Danger zone",
+                            items = listOf(
+                                SettingsItemData(
+                                    title = "Reset all settings",
+                                    subtitle = "Clear every preference and return to onboarding",
+                                    icon = { Icon(Icons.Default.DeleteForever, null, tint = MaterialTheme.colorScheme.error) },
+                                    onClick = { showResetDialog = true }
                                 )
                             )
-                        }
-                        if (isDevMode) {
-                            SettingsCardGroup(
-                                title = "Developer",
-                                items = listOf(
-                                    SettingsItemData(
-                                        title = resourceContext.getString(R.string.ui_developer_options),
-                                        subtitle = resourceContext.getString(R.string.ui_testing_and_debugging_controls),
-                                        icon = { Icon(Icons.Default.Code, null, tint = MaterialTheme.colorScheme.primary) },
-                                        onClick = { startActivity(Intent(this@SettingsActivity, DeveloperOptionsActivity::class.java)) }
-                                    )
-                                )
-                            )
-                        }
-                        Spacer(Modifier.height(32.dp))
+                        )
+                        Spacer(Modifier.height(16.dp))
                     }
                 }
             }
         }
     }
 }
-
-
-
-
-
-

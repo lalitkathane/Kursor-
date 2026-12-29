@@ -4,43 +4,24 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-
-    <!-- Left amber arc -->
-    <path
-        android:strokeColor="#FFB020"
-        android:strokeWidth="5"
-        android:strokeLineCap="round"
-        android:fillColor="#00000000"
-        android:pathData="M40,42 Q33,54 40,66"/>
-
-    <!-- Right amber arc -->
-    <path
-        android:strokeColor="#FFB020"
-        android:strokeWidth="5"
-        android:strokeLineCap="round"
-        android:fillColor="#00000000"
-        android:pathData="M68,42 Q75,54 68,66"/>
-
-    <!-- Keycap shadow (beige) -->
-    <path
-        android:fillColor="#D6C3A8"
-        android:pathData="M54,32 m-16,0 a16,16 0 1,0 32,0 a16,16 0 1,0 -32,0"/>
-    <!-- Keycap body (cream) -->
-    <path
-        android:fillColor="#FFF3DD"
-        android:pathData="M54,30 m-15,0 a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0"/>
-
-    <!-- D-pad vertical bar -->
-    <path
-        android:fillColor="#1D2238"
-        android:pathData="M52,20 h4 v9 h-4 z M52,31 h4 v9 h-4 z"/>
-    <!-- D-pad horizontal bar -->
-    <path
-        android:fillColor="#1D2238"
-        android:pathData="M43,26 h9 v4 h-9 z M56,26 h9 v4 h-9 z"/>
-
-    <!-- Orange center dot -->
-    <path
-        android:fillColor="#FFB020"
-        android:pathData="M54,28 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0"/>
+    <group android:translateX="0" android:translateY="10" android:scaleX="0.85" android:scaleY="0.85" android:pivotX="54" android:pivotY="54">
+        <!-- Left amber arc -->
+        <path android:strokeColor="#FFB020" android:strokeWidth="5" android:strokeLineCap="round"
+            android:fillColor="#00000000" android:pathData="M40,42 Q33,54 40,66"/>
+        <!-- Right amber arc -->
+        <path android:strokeColor="#FFB020" android:strokeWidth="5" android:strokeLineCap="round"
+            android:fillColor="#00000000" android:pathData="M68,42 Q75,54 68,66"/>
+        <!-- Keycap shadow -->
+        <path android:fillColor="#D6C3A8"
+            android:pathData="M54,32 m-16,0 a16,16 0 1,0 32,0 a16,16 0 1,0 -32,0"/>
+        <!-- Keycap body -->
+        <path android:fillColor="#FFF3DD"
+            android:pathData="M54,30 m-15,0 a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0"/>
+        <!-- D-pad vertical -->
+        <path android:fillColor="#1D2238" android:pathData="M52,20 h4 v9 h-4 z M52,31 h4 v9 h-4 z"/>
+        <!-- D-pad horizontal -->
+        <path android:fillColor="#1D2238" android:pathData="M43,26 h9 v4 h-9 z M56,26 h9 v4 h-9 z"/>
+        <!-- Orange center dot -->
+        <path android:fillColor="#FFB020" android:pathData="M54,28 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0"/>
+    </group>
 </vector>
