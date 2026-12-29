@@ -65,11 +65,25 @@ class OnboardingActivity : BlukeActivity() {
         setContent {
             MyApplicationTheme {
                 OnboardingScreen(
-                    onComplete = { /* same */ },
+                    onComplete = {
+                    val prefs = getSharedPreferences("app_prefs", MODE_PRIVATE)
+                    prefs.edit {
+                        putBoolean("has_seen_onboarding", true)
+                        putBoolean("has_seen_help", true)
+                        putInt("last_run_version_code", dev.arnv.bluke.BuildConfig.VERSION_CODE)
+                        putInt(HID_DESCRIPTOR_REVISION_PREFERENCE, CURRENT_HID_DESCRIPTOR_REVISION)
+                    }
+                    startActivity(Intent(this@OnboardingActivity, HomeLandingActivity::class.java))
+                    finish()
+                },
                     requestPermissions = { launchPermissions() },
                     registerResult = { cb -> onPermissionsResult = cb },
                     checkPermissions = { hasRequiredPermissions() },
-                    openSettings = { /* same */ }
+                    openSettings = {
+                    val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                    intent.data = Uri.fromParts("package", packageName, null)
+                    startActivity(intent)
+                }
                 )
             }
         }
@@ -482,3 +496,4 @@ fun StepSection(
         }
     }
 }
+
